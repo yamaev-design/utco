@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO -->
+    <title>Политика использования cookie | UTCO.ru</title>
+    <meta name="description" content="Информация об использовании файлов cookie и аналогичных технологий на сайте UTCO.ru. Как мы используем cookie и как вы можете управлять ими.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Политика использования cookie | UTCO.ru">
+    <meta property="og:description" content="Узнайте, как мы используем cookie-файлы и как вы можете управлять ими.">
+    <meta property="og:image" content="https://utco.ru/og-image.jpg">
+    <meta property="og:url" content="https://utco.ru/cookie-policy.html">
+    <meta property="og:type" content="website">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://utco.ru/cookie-policy.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='40' fill='%23c9a961' font-family='serif'>U</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --bg-card: #ffffff;
+            --bg-light: #fafafa;
+            --text-primary: #0a0a0a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #888888;
+            --text-on-dark: #f5f5f5;
+            --accent: #c9a961;
+            --accent-hover: #b8964a;
+            --accent-light: rgba(201, 169, 97, 0.12);
+            --border: #e8e8e8;
+            --border-dark: #2a2a2a;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.18);
+            
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --container: 1280px;
+            --spacing-section: 6rem;
+            --spacing-section-mobile: 4rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            line-height: 1.75;
+            background: var(--bg-light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--bg-dark);
+        }
+        
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -0.02em; }
+        h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 1.25rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+        h4 { font-size: 1.125rem; font-weight: 500; }
+        
+        p { margin-bottom: 1.25rem; color: var(--text-secondary); }
+        a { text-decoration: none; color: var(--accent); transition: color 0.2s ease; }
+        a:hover { color: var(--accent-hover); text-decoration: underline; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section { padding: var(--spacing-section) 0; }
+        .section-dark { background: var(--bg-dark); color: var(--text-on-dark); }
+        .section-dark h2, .section-dark h3 { color: var(--text-on-dark); }
+        .section-dark p { color: #d1d1d1; }
+        
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 2rem; }
+        .mb-6 { margin-bottom: 4rem; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--bg-dark);
+            font-weight: 500;
+            font-size: 0.875rem;
+            border-radius: 2px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+        
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+        
+        .btn-large { padding: 1.25rem 3rem; font-size: 0.9rem; }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+            max-width: var(--container);
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-accent { color: var(--accent); }
+        .logo-sub { 
+            font-family: var(--font-sans); 
+            font-size: 0.75rem; 
+            color: var(--text-muted); 
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-left: 0.25rem;
+        }
+        
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        .nav-links a:hover { color: var(--bg-dark); }
+        .nav-cta { margin-left: 1.5rem; }
+        
+        .mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 0.5rem; }
+        .mobile-toggle span { width: 24px; height: 2px; background: var(--bg-dark); }
+
+        /* Hero Section */
+        .page-hero {
+            padding: 10rem 0 6rem;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a1a 100%);
+            color: var(--text-on-dark);
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            color: var(--text-on-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.25rem;
+            color: #d1d1d1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content */
+        .policy-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .policy-section {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        
+        .policy-section h2 {
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .policy-section h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        
+        .policy-section ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .policy-section li {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 0.5rem;
+        }
+        
+        .policy-section li::before {
+            content: '•';
+            color: var(--accent);
+            font-weight: 600;
+            position: absolute;
+            left: -1rem;
+        }
+        
+        .info-box {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0 4px 4px 0;
+            margin: 1.5rem 0;
+        }
+        
+        .info-box p {
+            margin: 0;
+            color: var(--text-secondary);
+        }
+        
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .cookie-table th,
+        .cookie-table td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .cookie-table th {
+            background: var(--bg-light);
+            font-weight: 600;
+            color: var(--bg-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .cookie-table td {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .cookie-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .cookie-table tr:hover {
+            background: var(--bg-light);
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            padding: 6rem 0 2rem;
+            background: var(--bg-light);
+        }
+        
+        .breadcrumbs-list {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .breadcrumbs-list a {
+            color: var(--text-muted);
+        }
+        
+        .breadcrumbs-list a:hover {
+            color: var(--accent);
+        }
+        
+        .breadcrumbs-list span {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-darker);
+            color: #a3a3a3;
+            padding: 4rem 0 2rem;
+            font-size: 0.9rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            max-width: var(--container);
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-brand .logo {
+            color: var(--text-on-dark);
+            margin-bottom: 1rem;
+            font-size: 1.375rem;
+        }
+        
+        .footer-brand p {
+            color: #b8b8b8;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .footer-col h4 {
+            color: var(--text-on-dark);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .footer-col a {
+            color: #a3a3a3;
+            transition: color 0.2s;
+        }
+        
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-legal {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .page-hero { padding: 8rem 0 4rem; }
+            .section { padding: var(--spacing-section-mobile) 0; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .policy-section {
+                padding: 1.5rem;
+            }
+            .cookie-table {
+                font-size: 0.85rem;
+            }
+            .cookie-table th,
+            .cookie-table td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-accent">UTCO</span>
+                <span class="logo-sub">.ru</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#services">Услуги</a></li>
+                <li><a href="index.html#about">О практике</a></li>
+                <li><a href="index.html#cases">Опыт</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+                <li><a href="index.html#consultation" class="btn btn-outline nav-cta">Консультация</a></li>
+            </ul>
+            <div class="mobile-toggle" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <section class="breadcrumbs">
+        <div class="container">
+            <div class="breadcrumbs-list">
+                <a href="index.html">Главная</a>
+                <span>/</span>
+                <span>Политика cookie</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Политика использования cookie</h1>
+            <p>Информация о том, как мы используем файлы cookie и аналогичные технологии на сайте UTCO.ru</p>
+        </div>
+    </section>
+
+    <!-- Policy Content -->
+    <section class="section">
+        <div class="container">
+            <div class="policy-content">
+
+                <!-- Section 1 -->
+                <div class="policy-section">
+                    <h2>1. Что такое cookie-файлы</h2>
+                    <p>
+                        Cookie (куки) — это небольшие текстовые файлы, которые сохраняются на вашем устройстве (компьютере, смартфоне, планшете) при посещении веб-сайтов. 
+                        Они позволяют сайту запоминать ваши действия и предпочтения, чтобы улучшить взаимодействие с пользователем.
+                    </p>
+                    
+                    <div class="info-box">
+                        <p>
+                            <strong>Важно:</strong> Cookie-файлы не содержат вирусов, не могут выполнять код и не предоставляют доступ к вашему устройству. 
+                            Они хранят только ту информацию, которую вы предоставили сайту.
+                        </p>
+                    </div>
+                    
+                    <h3>Типы cookie-файлов:</h3>
+                    <ul>
+                        <li><strong>Сессионные cookie</strong> — удаляются после закрытия браузера</li>
+                        <li><strong>Постоянные cookie</strong> — хранятся на устройстве до истечения срока действия или до ручного удаления</li>
+                        <li><strong>Собственные cookie</strong> — устанавливаются нашим сайтом</li>
+                        <li><strong>Сторонние cookie</strong> — устанавливаются сервисами третьих лиц (аналитика, реклама)</li>
+                    </ul>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="policy-section">
+                    <h2>2. Какие cookie мы используем</h2>
+                    <p>
+                        На сайте UTCO.ru используются следующие типы cookie-файлов:
+                    </p>
+                    
+                    <table class="cookie-table">
+                        <thead>
+                            <tr>
+                                <th>Тип</th>
+                                <th>Назначение</th>
+                                <th>Срок хранения</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Необходимые</strong></td>
+                                <td>Обеспечение базовой функциональности сайта (безопасность, работа форм)</td>
+                                <td>До конца сессии</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Аналитические</strong></td>
+                                <td>Сбор статистики посещений для улучшения сайта (Яндекс.Метрика, Google Analytics)</td>
+                                <td>До 2 лет</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Функциональные</strong></td>
+                                <td>Запоминание ваших предпочтений (язык, регион, настройки)</td>
+                                <td>До 1 года</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Маркетинговые</strong></td>
+                                <td>Не используются на нашем сайте</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>Подробное описание:</h3>
+                    
+                    <h4>2.1. Необходимые cookie</h4>
+                    <p>
+                        Эти файлы необходимы для корректной работы сайта. Без них некоторые функции могут быть недоступны. 
+                        Они не собирают персональные данные и не могут быть отключены.
+                    </p>
+                    
+                    <h4>2.2. Аналитические cookie</h4>
+                    <p>
+                        Мы используем сервисы веб-аналитики для понимания того, как пользователи взаимодействуют с сайтом. 
+                        Это помогает нам улучшать контент, навигацию и общий пользовательский опыт.
+                    </p>
+                    <p><strong>Используемые сервисы:</strong></p>
+                    <ul>
+                        <li>Яндекс.Метрика (Россия)</li>
+                        <li>Google Analytics (при наличии)</li>
+                    </ul>
+                    
+                    <h4>2.3. Функциональные cookie</h4>
+                    <p>
+                        Эти файлы запоминают ваши предпочтения для персонализации опыта. Например, они могут сохранить 
+                        ваш выбор языка или региона для будущих посещений.
+                    </p>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="policy-section">
+                    <h2>3. Для чего мы используем cookie</h2>
+                    <p>
+                        Cookie-файлы помогают нам сделать сайт лучше и удобнее для вас:
+                    </p>
+                    <ul>
+                        <li><strong>Безопасность:</strong> Защита от мошенничества и злоупотреблений</li>
+                        <li><strong>Функциональность:</strong> Работа форм обратной связи, сохранение данных сессии</li>
+                        <li><strong>Аналитика:</strong> Понимание поведения пользователей для улучшения сайта</li>
+                        <li><strong>Производительность:</strong> Оптимизация загрузки страниц</li>
+                        <li><strong>Персонализация:</strong> Запоминание ваших предпочтений</li>
+                    </ul>
+                    
+                    <div class="info-box">
+                        <p>
+                            <strong>Мы не продаем</strong> данные, собранные через cookie, третьим лицам и не используем их 
+                            для таргетированной рекламы.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div class="policy-section">
+                    <h2>4. Как управлять cookie</h2>
+                    <p>
+                        Вы можете контролировать использование cookie-файлов через настройки вашего браузера. 
+                        Большинство браузеров позволяют:
+                    </p>
+                    <ul>
+                        <li>Просматривать сохранённые cookie-файлы</li>
+                        <li>Удалять все или отдельные cookie-файлы</li>
+                        <li>Блокировать cookie от определённых сайтов</li>
+                        <li>Блокировать все cookie-файлы</li>
+                        <li>Удалять все cookie при закрытии браузера</li>
+                    </ul>
+                    
+                    <h3>Инструкции для популярных браузеров:</h3>
+                    
+                    <h4>Google Chrome:</h4>
+                    <ul>
+                        <li>Нажмите три точки → Настройки → Конфиденциальность и безопасность → Файлы cookie</li>
+                        <li>Или перейдите по ссылке: <code>chrome://settings/cookies</code></li>
+                    </ul>
+                    
+                    <h4>Mozilla Firefox:</h4>
+                    <ul>
+                        <li>Нажмите меню → Настройки → Приватность и защита → Файлы cookie</li>
+                        <li>Или перейдите по ссылке: <code>about:preferences#privacy</code></li>
+                    </ul>
+                    
+                    <h4>Safari:</h4>
+                    <ul>
+                        <li>Настройки → Конфиденциальность → Файлы cookie</li>
+                    </ul>
+                    
+                    <h4>Microsoft Edge:</h4>
+                    <ul>
+                        <li>Нажмите три точки → Настройки → Файлы cookie и разрешения сайта</li>
+                    </ul>
+                    
+                    <div class="info-box">
+                        <p>
+                            <strong>Обратите внимание:</strong> Отключение cookie может повлиять на функциональность сайта. 
+                            Некоторые функции могут стать недоступными.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 5 -->
+                <div class="policy-section">
+                    <h2>5. Сторонние сервисы</h2>
+                    <p>
+                        На сайте могут использоваться сервисы третьих лиц, которые также устанавливают cookie-файлы:
+                    </p>
+                    
+                    <table class="cookie-table">
+                        <thead>
+                            <tr>
+                                <th>Сервис</th>
+                                <th>Цель</th>
+                                <th>Политика конфиденциальности</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Яндекс.Метрика</td>
+                                <td>Веб-аналитика</td>
+                                <td><a href="https://yandex.ru/legal/metrica_term/" target="_blank" rel="noopener">yandex.ru/legal/metrica_term/</a></td>
+                            </tr>
+                            <tr>
+                                <td>Google Analytics</td>
+                                <td>Веб-аналитика (при наличии)</td>
+                                <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
+                            </tr>
+                            <tr>
+                                <td>Telegram Widget</td>
+                                <td>Кнопка связи (при наличии)</td>
+                                <td><a href="https://telegram.org/privacy" target="_blank" rel="noopener">telegram.org/privacy</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Section 6 -->
+                <div class="policy-section">
+                    <h2>6. Обновление политики</h2>
+                    <p>
+                        Мы можем обновлять эту политику использования cookie для отражения изменений в законодательстве 
+                        или наших практиках. Актуальная версия всегда доступна на этой странице.
+                    </p>
+                    <p>
+                        <strong>Дата последнего обновления:</strong> 15 марта 2026 года
+                    </p>
+                    <p>
+                        При существенных изменениях мы уведомим вас через баннер cookie на сайте или по электронной почте 
+                        (если вы подписаны на нашу рассылку).
+                    </p>
+                </div>
+
+                <!-- Section 7 -->
+                <div class="policy-section">
+                    <h2>7. Контакты</h2>
+                    <p>
+                        Если у вас возникли вопросы о нашей политике использования cookie или вы хотите реализовать 
+                        свои права в отношении персональных данных, свяжитесь с нами:
+                    </p>
+                    <ul>
+                        <li>📧 Email: <a href="mailto:lawyer@utco.ru">lawyer@utco.ru</a></li>
+                        <li>📱 Телефон: <a href="tel:+79999241060">+7 (999) 924-10-60</a></li>
+                        <li>💬 Telegram: <a href="https://t.me/Civis_Nulla" target="_blank">@Civis_Nulla</a></li>
+                    </ul>
+                    <p>
+                        Мы ответим на ваш запрос в течение 2 рабочих дней.
+                    </p>
+                </div>
+
+                <!-- Related Documents -->
+                <div class="policy-section" style="background: var(--bg-light);">
+                    <h2>Связанные документы</h2>
+                    <p>
+                        Также рекомендуем ознакомиться с другими документами о конфиденциальности:
+                    </p>
+                    <ul>
+                        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                        <li><a href="consent.html">Согласие на обработку персональных данных</a></li>
+                        <li><a href="offer.html">Публичная оферта</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo"><span class="logo-accent">UTCO</span><span class="logo-sub">.ru</span></div>
+                <p>Universal Trust & Counsel Organization<br>Уверенность. Доверие. Экспертиза. Структура.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Услуги</h4>
+                <ul>
+                    <li><a href="konsultaciya.html">Консультации</a></li>
+                    <li><a href="dogovory.html">Договоры</a></li>
+                    <li><a href="registratsiya.html">Регистрация бизнеса</a></li>
+                    <li><a href="pretenzii.html">Претензии</a></li>
+                    <li><a href="arbitrazh.html">Арбитраж</a></li>
+                    <li><a href="marketplace.html">Маркетплейсы</a></li>
+                    <li><a href="abonement.html">Абонентское обслуживание</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="index.html#about">О практике</a></li>
+                    <li><a href="index.html#cases">Опыт</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                    <li><a href="price.html">Прайс-лист</a></li>
+                    <li><a href="faq.html">Частые вопросы</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Документы</h4>
+                <ul>
+                    <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    <li><a href="cookie-policy.html">Политика cookie</a></li>
+                    <li><a href="offer.html">Публичная оферта</a></li>
+                    <li><a href="consent.html">Согласие на обработку данных</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>&copy; 2026 UTCO.ru. Все права защищены.</p>
+            <p style="margin-top:0.5rem">Плательщик НПД Ямаев Артём Дмитриевич | ИНН 123456789012</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.policy-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(16px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

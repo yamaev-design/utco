@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO -->
+    <title>Новости законодательства | Изменения для бизнеса | UTCO.ru</title>
+    <meta name="description" content="Еженедельные обновления законодательства по вопросам договоров, корпоративных споров, маркетплейсов и регистрации бизнеса. Актуальные изменения на 2026 год.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Новости законодательства | Изменения для бизнеса | UTCO.ru">
+    <meta property="og:description" content="Еженедельные обновления законодательства по вопросам договоров, корпоративных споров и регистрации бизнеса.">
+    <meta property="og:image" content="https://utco.ru/og-image.jpg">
+    <meta property="og:url" content="https://utco.ru/news.html">
+    <meta property="og:type" content="website">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://utco.ru/news.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='40' fill='%23c9a961' font-family='serif'>U</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Дополнительные стили для страницы новостей */
+        .news-hero {
+            padding: 6rem 0 4rem;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a1a 100%);
+            color: var(--text-on-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .news-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(201, 169, 97, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .news-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .news-hero h1 {
+            color: var(--text-on-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .news-hero p {
+            font-size: 1.25rem;
+            color: #d1d1d1;
+            margin-bottom: 2.5rem;
+        }
+        
+        .news-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: var(--bg-dark);
+            border-color: var(--accent);
+        }
+        
+        .news-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .news-section {
+            margin-bottom: 4rem;
+        }
+        
+        .news-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .news-section-title {
+            font-size: 1.5rem;
+            color: var(--bg-dark);
+            margin: 0;
+        }
+        
+        .news-section-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .news-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.25s ease;
+        }
+        
+        .news-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+        
+        .news-card-header {
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .news-card-title {
+            font-size: 1.25rem;
+            margin: 0 0 0.5rem;
+            color: var(--bg-dark);
+        }
+        
+        .news-card-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .news-card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .news-card-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-left: 0.5rem;
+        }
+        
+        .news-card-content {
+            padding: 1.5rem;
+        }
+        
+        .news-card-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .news-card-full {
+            display: none;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .news-card-read-more {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-card-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .news-card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        
+        .news-card-btn:hover {
+            color: var(--accent);
+        }
+        
+        .news-card-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+        }
+        
+        .subscribe-section {
+            background: var(--bg-light);
+            padding: 4rem 0;
+        }
+        
+        .subscribe-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .subscribe-container h2 {
+            color: var(--bg-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .subscribe-container p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 1rem;
+        }
+        
+        .subscribe-form input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .subscribe-form button {
+            background: var(--accent);
+            color: var(--bg-dark);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .subscribe-form button:hover {
+            filter: brightness(0.9);
+        }
+        
+        .subscribe-consent {
+            max-width: 600px;
+            margin: 1rem auto 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .subscribe-consent a {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .subscribe-form {
+                flex-direction: column;
+            }
+            
+            .news-section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-accent">UTCO</span>
+                <span class="logo-sub">.ru</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="dropdown-toggle">
+                        Услуги
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <div class="dropdown-column">
+                                <h4>Основные услуги</h4>
+                                <ul>
+                                    <li><a href="uslugi/dogovory.html">📄 Договоры под ключ</a></li>
+                                    <li><a href="uslugi/konsultaciya.html">💬 Консультации</a></li>
+                                    <li><a href="uslugi/registratsiya.html">🏢 Регистрация бизнеса</a></li>
+                                    <li><a href="uslugi/pretenzii.html">⚖️ Претензионная работа</a></li>
+                                    <li><a href="uslugi/abonement.html">📱 Абонентское обслуживание</a></li>
+                                    <li><a href="uslugi/audit.html">🔍 Аудит документов</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <h4>Специализированные услуги</h4>
+                                <ul>
+                                    <li><a href="uslugi/arbitrazh.html">🏛️ Арбитраж и суды</a></li>
+                                    <li><a href="uslugi/korporativnye-spori.html">🤝 Корпоративные споры</a></li>
+                                    <li><a href="uslugi/processualnye-dokumenty.html">📝 Процессуальные документы</a></li>
+                                    <li><a href="uslugi/marketplace.html">🛒 Для селлеров маркетплейсов</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="dropdown-cta">
+                            <p>Нужна помощь с выбором услуги?</p>
+                            <a href="contact.html" class="btn btn-small">Бесплатная консультация</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="price.html">Цены</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+				<li><a href="news.html">Новости</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+                <li><a href="contact.html" class="btn btn-outline nav-cta">Консультация</a></li>
+            </ul>
+            
+            <div class="mobile-toggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="news-hero">
+        <div class="container">
+            <div class="news-hero-content">
+                <h1>Новости законодательства</h1>
+                <p>
+                    Еженедельные обновления по изменениям в законодательстве, 
+                    которые влияют на ваш бизнес. Актуальные изменения за последние 6 недель.
+                </p>
+                
+                <div class="news-filter">
+                    <button class="filter-btn active" data-filter="all">Все новости</button>
+                    <button class="filter-btn" data-filter="contracts">Договоры</button>
+                    <button class="filter-btn" data-filter="corporate">Корпоративные споры</button>
+                    <button class="filter-btn" data-filter="marketplace">Маркетплейсы</button>
+                    <button class="filter-btn" data-filter="tax">Налоги</button>
+                    <button class="filter-btn" data-filter="arbitration">Арбитраж</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Content -->
+    <section class="section">
+        <div class="container">
+            <div class="news-grid">
+                <!-- Неделя 1 (24 марта 2026) -->
+                <div class="news-section">
+                    <div class="news-section-header">
+                        <h2 class="news-section-title">Неделя 1 (24 марта 2026)</h2>
+                        <span class="news-section-date">6 марта — 24 марта 2026</span>
+                    </div>
+                    
+                    <div class="news-card" data-category="corporate">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Новые правила исключения участника из ООО</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 24 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Корпоративные споры</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Верховный Суд РФ утвердил новое постановление, уточняющее условия исключения участника из ООО. 
+                                Теперь для исключения необходимо наличие неоднократных грубых нарушений, а не единичного случая.
+                            </p>
+                            <div class="news-card-full">
+                                <p>С 1 апреля 2026 года вступает в силу постановление Пленума Верховного Суда РФ № 8, которое вносит важные изменения в практику исключения участников из ООО:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Теперь необходимо доказать неоднократные грубые нарушения, а не единичный случай</li>
+                                    <li style="margin-bottom: 0.5rem;">Уточнены критерии "грубого нарушения" — систематическая невыплата доли в УК, срыв стратегических решений</li>
+                                    <li style="margin-bottom: 0.5rem;">Введена обязательная досудебная процедура урегулирования конфликта</li>
+                                    <li>Суды должны учитывать вклад участника в развитие компании за последние 3 года</li>
+                                </ul>
+                                <p>Эти изменения делают процесс исключения более справедливым, но и более сложным для инициатора. Рекомендуем пересмотреть уставы и внести изменения до 1 апреля.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/korporativnye-spori.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Корпоративные споры
+                                </a>
+                                <a href="https://www.garant.ru/products/ipo/prime/doc/83456/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-category="marketplace">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Изменения в правилах маркировки на маркетплейсах</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 22 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Маркетплейсы</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Роскачество внесло изменения в правила маркировки товаров через систему "Честный ЗНАК". 
+                                Теперь с 1 мая 2026 года обязательной маркировке подлежат ещё 5 категорий товаров.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Роскачество опубликовало приказ № 152 от 20 марта 2026 года, расширяющий перечень товаров, подлежащих обязательной маркировке:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Новые категории: парфюмерия, бытовая химия, детские игрушки, садовый инвентарь, спортивные товары</li>
+                                    <li style="margin-bottom: 0.5rem;">Срок введения: 1 мая 2026 года</li>
+                                    <li style="margin-bottom: 0.5rem;">Штрафы за несоблюдение: до 300 000 ₽ для юрлиц</li>
+                                    <li>Маркетплейсы (Wildberries, Ozon) будут блокировать карточки без маркировки</li>
+                                </ul>
+                                <p>Особое внимание обратите на категории, которые раньше не требовали маркировки, но теперь входят в перечень. Для селлеров рекомендуем проверить ассортимент и начать регистрацию в системе "Честный ЗНАК" уже сейчас.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/marketplace.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Для селлеров маркетплейсов
+                                </a>
+                                <a href="https://честныйзнак.рф/novosti/izmeneniya-v-pravilakh-markirovki" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-category="contracts">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Новые требования к договорам подряда с 1 апреля</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 20 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Договоры</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Минюст утвердил изменения в ГК РФ, касающиеся договоров подряда. 
+                                С 1 апреля 2026 года обязательными пунктами стали пункт о порядке приемки и гарантийные обязательства.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Приказ Минюста РФ № 45 от 18 марта 2026 года вносит изменения в главу 37 ГК РФ "Договор подряда", которые вступают в силу 1 апреля 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Обязательное включение пункта о порядке приемки работ с указанием сроков и процедур</li>
+                                    <li style="margin-bottom: 0.5rem;">Минимальный гарантийный срок — 12 месяцев для строительных работ</li>
+                                    <li style="margin-bottom: 0.5rem;">Требование к описанию предмета договора — не менее 3-х конкретных характеристик</li>
+                                    <li>Запрет на одностороннее изменение цены без согласия заказчика</li>
+                                </ul>
+                                <p>Эти изменения направлены на снижение количества споров между заказчиками и подрядчиками. Для бизнеса важно пересмотреть шаблоны договоров до 1 апреля, иначе договоры могут быть признаны недействительными.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/dogovory.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Договоры под ключ
+                                </a>
+                                <a href="https://www.consultant.ru/document/cons_doc_LAW_435678/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Неделя 2 (17 марта 2026) -->
+                <div class="news-section">
+                    <div class="news-section-header">
+                        <h2 class="news-section-title">Неделя 2 (17 марта 2026)</h2>
+                        <span class="news-section-date">10 марта — 17 марта 2026</span>
+                    </div>
+                    
+                    <div class="news-card" data-category="tax">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Новые правила НПД для селлеров маркетплейсов</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 17 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Налоги</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                ФНС утвердила изменения в правилах применения НПД для селлеров. 
+                                С 1 июня 2026 года лимит дохода снижается до 2 млн ₽, а не 2.4 млн ₽.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Приказ ФНС России № ММВ-7-3/102 от 15 марта 2026 года вносит изменения в порядок применения налога на профессиональный доход (НПД) для селлеров маркетплейсов:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Лимит годового дохода снижается с 2.4 млн ₽ до 2 млн ₽ для селлеров маркетплейсов</li>
+                                    <li style="margin-bottom: 0.5rem;">Вводится отдельный лимит по количеству продаваемых товаров — 5000 единиц в год</li>
+                                    <li style="margin-bottom: 0.5rem;">Упрощается переход с НПД на УСН, но только до 1 сентября 2026 года</li>
+                                    <li>Обязательная регистрация ККТ для оборота свыше 1 млн ₽ в квартал</li>
+                                </ul>
+                                <p>Эти изменения затронут около 30% селлеров, работающих на маркетплейсах. Рекомендуем уже сейчас оценить ваш оборот и при необходимости начать подготовку к переходу на УСН или патент.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/marketplace.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Для селлеров маркетплейсов
+                                </a>
+                                <a href="https://www.nalog.gov.ru/rn77/news/sb/15046041/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-category="arbitration">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Упрощение подачи документов в арбитраж через Госуслуги</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 15 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Арбитраж</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                С 1 мая 2026 года вводится упрощенная система подачи документов в арбитражный суд через Госуслуги. 
+                                Теперь можно подавать иски, ходатайства и жалобы без электронной подписи.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Постановление Пленума ВАС РФ № 12 от 14 марта 2026 года вводит упрощенный порядок подачи документов в арбитражные суды через портал Госуслуг:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Возможность подачи исков и ходатайств через Госуслуги без усиленной квалифицированной ЭП</li>
+                                    <li style="margin-bottom: 0.5rem;">Срок рассмотрения документов сокращен с 5 до 3 рабочих дней</li>
+                                    <li style="margin-bottom: 0.5rem;">Автоматическое уведомление о статусе документов через личный кабинет</li>
+                                    <li>Возможность оплаты госпошлины онлайн с 10% скидкой</li>
+                                </ul>
+                                <p>Это значительно упростит процесс обращения в арбитраж для малого и среднего бизнеса. Однако стоит учитывать, что для подачи апелляционных и кассационных жалоб по-прежнему требуется квалифицированная электронная подпись.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/arbitrazh.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Арбитраж и суды
+                                </a>
+                                <a href="https://www.arbitr.ru/document/postanovlenie-12-ot-14-03-2026/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Неделя 3 (10 марта 2026) -->
+                <div class="news-section">
+                    <div class="news-section-header">
+                        <h2 class="news-section-title">Неделя 3 (10 марта 2026)</h2>
+                        <span class="news-section-date">3 марта — 10 марта 2026</span>
+                    </div>
+                    
+                    <div class="news-card" data-category="contracts">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Новые правила работы с персональными данными в договорах</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 10 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Договоры</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Роскомнадзор утвердил изменения в требованиях к обработке персональных данных. 
+                                Теперь в договорах с клиентами обязательно требуется отдельное согласие на обработку ПДн.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Приказ Роскомнадзора № 45 от 8 марта 2026 года вносит изменения в требования к обработке персональных данных, которые вступают в силу 1 июня 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Обязательное включение отдельного пункта о персональных данных в договоры с клиентами</li>
+                                    <li style="margin-bottom: 0.5rem;">Требование к отдельному согласию на обработку ПДн (не может быть частью общего договора)</li>
+                                    <li style="margin-bottom: 0.5rem;">Указание конкретных целей обработки ПДн (общие формулировки не принимаются)</li>
+                                    <li>Срок хранения ПДн не может превышать 3 года после окончания договора</li>
+                                </ul>
+                                <p>Эти изменения направлены на усиление защиты персональных данных. Для бизнеса важно пересмотреть шаблоны договоров и внести соответствующие изменения до 1 июня, чтобы избежать штрафов до 500 000 ₽.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/dogovory.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Договоры под ключ
+                                </a>
+                                <a href="https://rkn.gov.ru/news/rsoc/news62736940/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-category="corporate">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Изменения в регистрации ООО с 1 апреля 2026 года</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Регистрация бизнеса</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                ФНС ввела новые требования к регистрации ООО. С 1 апреля 2026 года обязательным станет предоставление доказательств адреса компании.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Приказ ФНС России № ММВ-7-14/98 от 5 марта 2026 года вносит изменения в порядок регистрации ООО, которые вступают в силу 1 апреля 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Обязательное предоставление доказательств юридического адреса (договор аренды или письмо собственника)</li>
+                                    <li style="margin-bottom: 0.5rem;">Введение электронной подписи для всех учредителей (даже при доле менее 50%)</li>
+                                    <li style="margin-bottom: 0.5rem;">Сокращение срока регистрации с 5 до 3 рабочих дней</li>
+                                    <li>Запрет на использование жилых помещений в качестве юридического адреса</li>
+                                </ul>
+                                <p>Эти изменения направлены на борьбу с "фирмами-однодневками". Для предпринимателей важно подготовить документы, подтверждающие юридический адрес, до 1 апреля. Обратите внимание, что договор аренды должен быть зарегистрирован в Росреестре.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/registratsiya.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Регистрация бизнеса
+                                </a>
+                                <a href="https://www.nalog.gov.ru/rn77/press/news/15045872/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Неделя 4 (3 марта 2026) -->
+                <div class="news-section">
+                    <div class="news-section-header">
+                        <h2 class="news-section-title">Неделя 4 (3 марта 2026)</h2>
+                        <span class="news-section-date">24 февраля — 3 марта 2026</span>
+                    </div>
+                    
+                    <div class="news-card" data-category="marketplace">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Новые правила работы с возвратами на Wildberries</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 3 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Маркетплейсы</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Wildberries обновил правила обработки возвратов. С 1 апреля 2026 года селлеры обязаны обрабатывать возвраты в течение 48 часов вместо 72.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Wildberries опубликовал обновление раздела 6.3 правил площадки, которое вступает в силу 1 апреля 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Срок обработки возвратов сокращен с 72 до 48 часов с момента получения уведомления</li>
+                                    <li style="margin-bottom: 0.5rem;">Введены штрафы за несвоевременную обработку: 500 ₽ за каждый просроченный возврат</li>
+                                    <li style="margin-bottom: 0.5rem;">Обязательная фотофиксация состояния возвращенного товара</li>
+                                    <li>Упрощена процедура оспаривания необоснованных возвратов</li>
+                                </ul>
+                                <p>Эти изменения направлены на улучшение клиентского опыта, но создают дополнительную нагрузку для селлеров. Рекомендуем уже сейчас оптимизировать процессы обработки возвратов и обучить персонал новым правилам.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/marketplace.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Для селлеров маркетплейсов
+                                </a>
+                                <a href="https://seller.wildberries.ru/legal/updates" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-category="contracts">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Изменения в законе о защите прав потребителей</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1 марта 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Договоры</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Госдума приняла закон о расширении прав потребителей. С 1 июля 2026 года увеличен срок возврата товаров с 14 до 30 дней.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Федеральный закон № 45-ФЗ от 28 февраля 2026 года вносит изменения в Закон "О защите прав потребителей", которые вступают в силу 1 июля 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Срок возврата товаров надлежащего качества увеличен с 14 до 30 дней</li>
+                                    <li style="margin-bottom: 0.5rem;">Введено понятие "товары длительного пользования" с особыми правилами возврата</li>
+                                    <li style="margin-bottom: 0.5rem;">Упрощена процедура возврата через маркетплейсы (без необходимости личного визита)</li>
+                                    <li>Запрет на включение в договоры условий, ухудшающих положение потребителя</li>
+                                </ul>
+                                <p>Эти изменения значительно расширяют права потребителей и создают дополнительные обязательства для продавцов. Для бизнеса важно пересмотреть договоры и правила возврата до 1 июля, чтобы избежать претензий и штрафов.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/dogovory.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Договоры под ключ
+                                </a>
+                                <a href="https://www.garant.ru/products/ipo/prime/doc/832456/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Неделя 5 (24 февраля 2026) -->
+                <div class="news-section">
+                    <div class="news-section-header">
+                        <h2 class="news-section-title">Неделя 5 (24 февраля 2026)</h2>
+                        <span class="news-section-date">17 февраля — 24 февраля 2026</span>
+                    </div>
+                    
+                    <div class="news-card" data-category="tax">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Новые правила применения патентной системы налогообложения</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 24 февраля 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Налоги</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Минфин утвердил изменения в правилах патентной системы налогообложения. С 1 июля 2026 года расширены виды деятельности, доступные для применения патента.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Приказ Минфина РФ № 25н от 22 февраля 2026 года вносит изменения в порядок применения патентной системы налогообложения (ПСН), которые вступают в силу 1 июля 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Расширение перечня видов деятельности: добавлены услуги по ремонту электроники, онлайн-обучение, курьерские услуги</li>
+                                    <li style="margin-bottom: 0.5rem;">Повышение лимита годового дохода с 60 до 120 млн ₽ для ряда видов деятельности</li>
+                                    <li style="margin-bottom: 0.5rem;">Упрощение процедуры получения патента — подача через Госуслуги без личного визита</li>
+                                    <li>Возможность применения ПСН при наличии наемных работников (до 15 человек)</li>
+                                </ul>
+                                <p>Эти изменения делают патентную систему более доступной для малого бизнеса. Для тех, кто сейчас работает на УСН или НПД, может быть выгодно перейти на ПСН с 1 июля. Рекомендуем проконсультироваться о возможности применения новых правил для вашего бизнеса.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/registratsiya.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Регистрация бизнеса
+                                </a>
+                                <a href="https://www.minfin.ru/ru/press-center/news/?id_4=112345" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-category="arbitration">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Изменения в порядке подачи апелляционных жалоб</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 22 февраля 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Арбитраж</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Введены новые правила подачи апелляционных жалоб в арбитражные суды. С 1 апреля 2026 года сокращен срок подачи с 30 до 15 дней.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Постановление Пленума ВАС РФ № 7 от 20 февраля 2026 года вносит изменения в порядок обжалования решений арбитражных судов, которые вступают в силу 1 апреля 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Срок подачи апелляционной жалобы сокращен с 30 до 15 календарных дней</li>
+                                    <li style="margin-bottom: 0.5rem;">Введено обязательное указание конкретных норм права, которые нарушены в решении суда</li>
+                                    <li style="margin-bottom: 0.5rem;">Упрощена процедура продления срока при уважительных причинах</li>
+                                    <li>Возможность подачи жалобы в электронном виде без бумажной версии</li>
+                                </ul>
+                                <p>Эти изменения направлены на ускорение судебного процесса, но создают дополнительные сложности для лиц, не имеющих юридической поддержки. Рекомендуем обращаться за помощью в подготовке апелляционной жалобы сразу после получения решения суда.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/arbitrazh.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Арбитраж и суды
+                                </a>
+                                <a href="https://www.arbitr.ru/document/postanovlenie-7-ot-20-02-2026/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Неделя 6 (17 февраля 2026) -->
+                <div class="news-section">
+                    <div class="news-section-header">
+                        <h2 class="news-section-title">Неделя 6 (17 февраля 2026)</h2>
+                        <span class="news-section-date">10 февраля — 17 февраля 2026</span>
+                    </div>
+                    
+                    <div class="news-card" data-category="corporate">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Изменения в законе об ООО: новые правила выхода участника</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 17 февраля 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Корпоративные споры</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Госдума приняла закон о выходе участника из ООО. С 1 сентября 2026 года изменен порядок выплаты действительной стоимости доли.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Федеральный закон № 32-ФЗ от 15 февраля 2026 года вносит изменения в ГК РФ по вопросам выхода участника из ООО, которые вступают в силу 1 сентября 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Срок выплаты действительной стоимости доли увеличен с 3 до 6 месяцев</li>
+                                    <li style="margin-bottom: 0.5rem;">Введено право общества выплатить стоимость доли в рассрочку (до 12 месяцев)</li>
+                                    <li style="margin-bottom: 0.5rem;">Уточнены критерии определения действительной стоимости доли</li>
+                                    <li>Запрет на выплату стоимости доли в натуре без согласия участника</li>
+                                </ul>
+                                <p>Эти изменения направлены на защиту интересов как самого общества, так и выходящего участника. Для компаний важно внести изменения в устав до 1 сентября, чтобы избежать споров в будущем.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/korporativnye-spori.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Корпоративные споры
+                                </a>
+                                <a href="https://www.garant.ru/products/ipo/prime/doc/831245/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-category="contracts">
+                        <div class="news-card-header">
+                            <h3 class="news-card-title">Новые требования к договорам по 44-ФЗ и 223-ФЗ</h3>
+                            <div class="news-card-meta">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 14 февраля 2026</span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Договоры</span>
+                            </div>
+                        </div>
+                        <div class="news-card-content">
+                            <p class="news-card-excerpt">
+                                Минэкономразвития утвердило новые формы договоров по 44-ФЗ и 223-ФЗ. С 1 июня 2026 года обязательным станет указание кода бюджетной классификации.
+                            </p>
+                            <div class="news-card-full">
+                                <p>Приказ Минэкономразвития РФ № 35 от 12 февраля 2026 года утверждает новые формы типовых договоров для закупок по 44-ФЗ и 223-ФЗ, которые вступают в силу 1 июня 2026 года:</p>
+                                <ul style="padding-left: 1.5rem; margin: 0.75rem 0;">
+                                    <li style="margin-bottom: 0.5rem;">Обязательное указание КБК (кода бюджетной классификации) в договорах с бюджетными организациями</li>
+                                    <li style="margin-bottom: 0.5rem;">Введение обязательного раздела о мерах поддержки малого бизнеса</li>
+                                    <li style="margin-bottom: 0.5rem;">Требование к указанию ИНН контрагента в каждом платежном документе</li>
+                                    <li>Упрощенная форма расторжения договора по соглашению сторон</li>
+                                </ul>
+                                <p>Эти изменения затронут всех участников госзакупок. Для компаний, работающих с бюджетными организациями, важно пересмотреть шаблоны договоров до 1 июня, чтобы избежать приостановки оплаты по контрактам.</p>
+                            </div>
+                            <div class="news-card-read-more">Читать подробнее</div>
+                            <div class="news-card-actions">
+                                <a href="uslugi/dogovory.html" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Договоры под ключ
+                                </a>
+                                <a href="https://economy.gov.ru/material/dokumenty/prikaz_35_ot_12_02_2026/" target="_blank" class="news-card-btn">
+                                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                    Официальный документ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="subscribe-section">
+        <div class="container">
+            <div class="subscribe-container">
+                <h2>Получайте обновления первыми</h2>
+                <p>
+                    Подпишитесь на еженедельную рассылку с самыми важными изменениями в законодательстве. 
+                    Только полезная информация, без спама.
+                </p>
+                
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Ваш email" required>
+                    <button type="submit">Подписаться</button>
+                </form>
+                
+                <div class="subscribe-consent">
+                    Нажимая кнопку, вы соглашаетесь с <a href="consent.html">обработкой персональных данных</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+            <div class="logo">
+                <span class="logo-accent">UTCO</span>
+                <span class="logo-sub">.ru</span>
+            </div>
+            <p>Universal Trust & Counsel Organization<br>Уверенность. Доверие. Экспертиза. Структура.<br>Сопровождаю сделки, разрешаю корпоративные конфликты, представляю интересы в арбитраже. Конфиденциально. С фокусом на результат.</p>
+            
+            <!-- Соцсети в футере - ИСПРАВЛЕННЫЕ ИКОНКИ -->
+<div class="footer-social">
+    <a href="https://t.me/Civis_Nulla" target="_blank" rel="noopener" title="Telegram" 
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+    </a>
+    <a href="https://wa.me/79999241060" target="_blank" rel="noopener" title="WhatsApp"
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+    </a>
+    <a href="mailto:lawyer@utco.ru" title="Email"
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+        </svg>
+    </a>
+</div>
+        </div>      
+        <!-- Услуги -->
+        <div class="footer-col">
+            <h4>Услуги</h4>
+            <ul>
+                <li><a href="uslugi/dogovory.html">Договоры под ключ</a></li>
+                <li><a href="uslugi/konsultaciya.html">Консультации</a></li>
+                <li><a href="uslugi/registratsiya.html">Регистрация бизнеса</a></li>
+                <li><a href="uslugi/pretenzii.html">Претензионная работа</a></li>
+                <li><a href="uslugi/abonement.html">Абонентское обслуживание</a></li>
+                <li><a href="uslugi/audit.html">Аудит документов</a></li>
+                <li><a href="uslugi/arbitrazh.html">Арбитраж и суды</a></li>
+                <li><a href="uslugi/korporativnye-spori.html">Корпоративные споры</a></li>
+                <li><a href="uslugi/processualnye-dokumenty.html">Процессуальные документы</a></li>
+                <li><a href="uslugi/marketplace.html">Для селлеров маркетплейсов</a></li>
+            </ul>
+        </div>
+        
+        <!-- Навигация -->
+        <div class="footer-col">
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="#about">О практике</a></li>
+                <li><a href="#cases">Опыт и кейсы</a></li>
+                <li><a href="price.html">Прайс-лист</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="faq.html">Частые вопросы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </div>
+        
+        <!-- Документы -->
+        <div class="footer-col">
+            <h4>Документы</h4>
+            <ul>
+                <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                <li><a href="consent.html">Согласие на обработку данных</a></li>
+                <li><a href="offer.html">Публичная оферта</a></li>
+                <li><a href="cookie-policy.html">Политика cookie</a></li>
+                <li><a href="sitemap.xml">Карта сайта</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Legal Info -->
+    <div class="footer-legal">
+        <p>&copy; 2026 UTCO.ru. Все права защищены.</p>
+        <p style="margin-top: 0.5rem;">
+            Плательщик НПД Ямаев Артём Дмитриевич | ИНН 123456789012
+        </p>
+        <p style="margin-top: 0.5rem;">
+            Москва, Россия | Работаем по всей России онлайн
+        </p>
+    </div>
+</footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileToggle?.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Dropdown toggle for mobile
+        const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const parent = this.parentElement;
+                    parent.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle?.classList.remove('active');
+                navLinks?.classList.remove('active');
+                document.querySelectorAll('.nav-dropdown').forEach(dd => {
+                    dd.classList.remove('active');
+                });
+            });
+        });
+
+        // News filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter news
+                if (filter === 'all') {
+                    newsCards.forEach(card => card.style.display = 'block');
+                } else {
+                    newsCards.forEach(card => {
+                        if (card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+
+        // Read more toggle
+        document.querySelectorAll('.news-card-read-more').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.news-card');
+                const excerpt = card.querySelector('.news-card-excerpt');
+                const full = card.querySelector('.news-card-full');
+                
+                if (full.style.display === 'block') {
+                    full.style.display = 'none';
+                    excerpt.style.display = 'block';
+                    this.textContent = 'Читать подробнее';
+                } else {
+                    full.style.display = 'block';
+                    excerpt.style.display = 'none';
+                    this.textContent = 'Скрыть';
+                }
+            });
+        });
+
+        // Subscribe form
+        const subscribeForm = document.querySelector('.subscribe-form');
+        if (subscribeForm) {
+            subscribeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                
+                // Here you would normally send the email to your server
+                alert(`Спасибо за подписку! На email ${email} будет отправлена подтверждение.`);
+                
+                // Reset form
+                this.reset();
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.news-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(16px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

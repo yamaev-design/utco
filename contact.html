@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO -->
+    <title>Контакты | UTCO.ru — Юридическое сопровождение бизнеса</title>
+    <meta name="description" content="Свяжитесь со мной для консультации. Телефон, email, Telegram. Работаю по всей России онлайн и очно в Москве.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Контакты | UTCO.ru">
+    <meta property="og:description" content="Свяжитесь со мной для консультации. Работаю по всей России онлайн и очно в Москве.">
+    <meta property="og:image" content="https://utco.ru/og-image.jpg">
+    <meta property="og:url" content="https://utco.ru/contact.html">
+    <meta property="og:type" content="website">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://utco.ru/contact.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='40' fill='%23c9a961' font-family='serif'>U</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Дополнительные стили для страницы контактов */
+        .contact-hero {
+            padding: 10rem 0 6rem;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a1a 100%);
+            color: var(--text-on-dark);
+            text-align: center;
+        }
+        
+        .contact-hero h1 {
+            color: var(--text-on-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-hero p {
+            font-size: 1.25rem;
+            color: #d1d1d1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .contact-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+        
+        .contact-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+        
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--accent);
+        }
+        
+        .contact-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: currentColor;
+        }
+        
+        .contact-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--bg-dark);
+        }
+        
+        .contact-card p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .contact-card a {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-card a:hover {
+            color: var(--accent-hover);
+        }
+        
+        .contact-card .hours {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+        
+        .contact-form-section {
+            background: var(--bg-light);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        
+        .form-info h2 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-info p {
+            margin-bottom: 2rem;
+        }
+        
+        .form-info-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .form-info-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .form-info-list li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .form-info-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .form-container {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .form-container h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-container > p {
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1.125rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 1.25rem 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .form-consent input {
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+        }
+        
+        .form-consent a {
+            color: var(--accent);
+        }
+        
+        .form-triggers {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        
+        .form-triggers span {
+            margin: 0 0.5rem;
+        }
+        
+        .form-triggers svg {
+            width: 14px;
+            height: 14px;
+            vertical-align: middle;
+            margin-right: 0.25rem;
+            stroke: var(--accent);
+        }
+        
+        .map-section {
+            background: var(--bg-card);
+        }
+        
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .map-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .map-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .faq-section {
+            background: var(--bg-light);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--bg-card);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            color: var(--bg-dark);
+            transition: background 0.2s;
+        }
+        
+        .faq-question:hover {
+            background: var(--bg-light);
+        }
+        
+        .faq-question svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        @media (max-width: 1024px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero {
+                padding: 8rem 0 4rem;
+            }
+            
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-accent">UTCO</span>
+                <span class="logo-sub">.ru</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="dropdown-toggle">
+                        Услуги
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <div class="dropdown-column">
+                                <h4>Основные услуги</h4>
+                                <ul>
+                                    <li><a href="uslugi/dogovory.html">📄 Договоры под ключ</a></li>
+                                    <li><a href="uslugi/konsultaciya.html">💬 Консультации</a></li>
+                                    <li><a href="uslugi/registratsiya.html">🏢 Регистрация бизнеса</a></li>
+                                    <li><a href="uslugi/pretenzii.html">⚖️ Претензионная работа</a></li>
+                                    <li><a href="uslugi/abonement.html">📱 Абонентское обслуживание</a></li>
+                                    <li><a href="uslugi/audit.html">🔍 Аудит документов</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <h4>Специализированные услуги</h4>
+                                <ul>
+                                    <li><a href="uslugi/arbitrazh.html">🏛️ Арбитраж и суды</a></li>
+                                    <li><a href="uslugi/korporativnye-spori.html">🤝 Корпоративные споры</a></li>
+                                    <li><a href="uslugi/processualnye-dokumenty.html">📝 Процессуальные документы</a></li>
+                                    <li><a href="uslugi/marketplace.html">🛒 Для селлеров маркетплейсов</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="dropdown-cta">
+                            <p>Нужна помощь с выбором услуги?</p>
+                            <a href="contact.html" class="btn btn-small">Бесплатная консультация</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="price.html">Цены</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html" class="active">Контакты</a></li>
+                <li><a href="contact.html" class="btn btn-outline nav-cta">Консультация</a></li>
+            </ul>
+            
+            <div class="mobile-toggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Контакты</h1>
+            <p>Свяжитесь со мной для консультации. Работаю по всей России онлайн и очно в Москве.</p>
+        </div>
+    </section>
+
+    <!-- Contact Cards -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-cards">
+                <!-- Phone -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <h3>Телефон</h3>
+                    <p>Для срочных вопросов</p>
+                    <a href="tel:+79999241060">+7 (999) 924-10-60</a>
+                    <p class="hours">Пн–Пт, 9:00–19:00 МСК</p>
+                </div>
+                
+                <!-- Email -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <h3>Email</h3>
+                    <p>Для документов и заявок</p>
+                    <a href="mailto:lawyer@utco.ru">lawyer@utco.ru</a>
+                    <p class="hours">Ответ в течение 2 часов</p>
+                </div>
+                
+                <!-- Messengers -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </div>
+                    <h3>Мессенджеры</h3>
+                    <p>Для оперативной связи</p>
+                    <a href="https://t.me/Civis_Nulla" target="_blank">@Civis_Nulla</a>
+                    <p class="hours">Telegram, WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="section contact-form-section">
+        <div class="container">
+            <div class="form-grid">
+                <div class="form-info">
+                    <h2>Оставить заявку</h2>
+                    <p>Заполните форму — я свяжусь с вами в течение 2 рабочих часов для обсуждения деталей.</p>
+                    
+                    <ul class="form-info-list">
+                        <li>Бесплатная первичная консультация (15 минут)</li>
+                        <li>Честная оценка перспектив вашего дела</li>
+                        <li>Прозрачное ценообразование без скрытых платежей</li>
+                        <li>Работа по договору с гарантией конфиденциальности</li>
+                        <li>Опыт 10+ лет в корпоративном праве</li>
+                    </ul>
+                    
+                    <div style="margin-top: 2rem;">
+                        <a href="https://t.me/Civis_Nulla" target="_blank" class="btn btn-telegram" style="margin-bottom: 1rem; background:#0088cc;color:white">
+                            <svg style="width:18px;height:18px;margin-right:0.5rem;vertical-align:middle" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 17.97L4.58 13.62 19.54 3l-5.32 15.03-.276-.06zm4.905-13.414l-1.338 7.942-4.542-2.27 1.447-1.32 3.266 2.413.167-.167 5.09-4.598z"/></svg>
+                            Написать в Telegram
+                        </a>
+                        <a href="https://wa.me/79999241060" target="_blank" class="btn" style="background:#25D366;color:white">
+                            <svg style="width:18px;height:18px;margin-right:0.5rem;vertical-align:middle" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            Написать в WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="form-container">
+                    <h3>Форма связи</h3>
+                    <p>Заполните форму — перезвоню в течение 2 часов</p>
+                    
+                    <form id="contactForm" action="send.php" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Имя *</label>
+                                <input type="text" id="name" name="name" required placeholder="Иван Петров">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="example@mail.ru">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="topic">Тема обращения</label>
+                            <select id="topic" name="topic">
+                                <option value="">Выберите...</option>
+                                <option>Консультация</option>
+                                <option>Договоры</option>
+                                <option>Регистрация бизнеса</option>
+                                <option>Претензии</option>
+                                <option>Арбитраж</option>
+                                <option>Абонентское обслуживание</option>
+                                <option>Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Сообщение *</label>
+                            <textarea id="message" name="message" required placeholder="Кратко опишите вашу ситуацию..."></textarea>
+                        </div>
+                        
+                        <div class="form-consent">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <label for="consent">Согласен на <a href="consent.html" target="_blank">обработку персональных данных</a></label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-large" style="width:100%" id="submitBtn">Отправить заявку</button>
+                        
+                        <div class="form-triggers">
+                            <span>
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                Отвечаю в течение 2 часов
+                            </span>
+                            <span>
+                                <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                Конфиденциально
+                            </span>
+                            <span>
+                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                                Без спама
+                            </span>
+                        </div>
+                        
+                        <p class="form-note" style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+                            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            Ваши данные используются исключительно для связи. Не передаются третьим лицам.
+                        </p>
+                        <div id="formMessage" style="margin-top:1rem;font-size:0.9rem;display:none"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section map-section">
+        <div class="container map-container">
+            <div class="section-header text-center mb-6">
+                <h2>Как со мной связаться</h2>
+                <p>Работаю онлайн по всей России и очно в Москве</p>
+            </div>
+            
+            <div class="map-wrapper">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755814&z=10" allowfullscreen="true"></iframe>
+            </div>
+            
+            <div class="text-center" style="margin-top: 2rem;">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    📍 Москва (встречи по предварительной записи)<br>
+                    💻 Онлайн по всей России (видеосвязь, телефон, мессенджеры)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section">
+        <div class="container">
+            <div class="section-header text-center mb-6">
+                <h2>Частые вопросы</h2>
+                <p>Ответы на популярные вопросы по связи и консультациям</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Как быстро вы отвечаете на заявки?
+                        <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>В течение 2 рабочих часов в рабочее время (Пн-Пт, 9:00-19:00 МСК). Заявки в выходные обрабатываю в понедельник утром.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Можно ли записаться на очную встречу?
+                        <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, встречи в Москве возможны по предварительной записи. Напишите в Telegram или позвоните для согласования времени.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Работаете ли вы с клиентами из других городов?
+                        <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, 80% клиентов работают онлайн. Консультации по видеосвязи, документы в электронном виде, представительство в судах по всей России.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Можно ли получить консультацию в выходные?
+                        <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, по предварительной записи. Для срочных вопросов пишите в Telegram — стараюсь отвечать даже в выходные.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Какие способы оплаты вы принимаете?
+                        <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Для ИП и юрлиц — безналичный расчёт по счёту. Для физлиц — перевод на карту или счёт. Работаю как самозанятый (НПД), предоставляю чеки.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+            <div class="logo">
+                <span class="logo-accent">UTCO</span>
+                <span class="logo-sub">.ru</span>
+            </div>
+            <p>Universal Trust & Counsel Organization<br>Уверенность. Доверие. Экспертиза. Структура.<br>Сопровождаю сделки, разрешаю корпоративные конфликты, представляю интересы в арбитраже. Конфиденциально. С фокусом на результат.</p>
+            
+            <!-- Соцсети в футере - ИСПРАВЛЕННЫЕ ИКОНКИ -->
+<div class="footer-social">
+    <a href="https://t.me/Civis_Nulla" target="_blank" rel="noopener" title="Telegram" 
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+    </a>
+    <a href="https://wa.me/79999241060" target="_blank" rel="noopener" title="WhatsApp"
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+    </a>
+    <a href="mailto:lawyer@utco.ru" title="Email"
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+        </svg>
+    </a>
+</div>
+        </div>      
+        <!-- Услуги -->
+        <div class="footer-col">
+            <h4>Услуги</h4>
+            <ul>
+                <li><a href="uslugi/dogovory.html">Договоры под ключ</a></li>
+                <li><a href="uslugi/konsultaciya.html">Консультации</a></li>
+                <li><a href="uslugi/registratsiya.html">Регистрация бизнеса</a></li>
+                <li><a href="uslugi/pretenzii.html">Претензионная работа</a></li>
+                <li><a href="uslugi/abonement.html">Абонентское обслуживание</a></li>
+                <li><a href="uslugi/audit.html">Аудит документов</a></li>
+                <li><a href="uslugi/arbitrazh.html">Арбитраж и суды</a></li>
+                <li><a href="uslugi/korporativnye-spori.html">Корпоративные споры</a></li>
+                <li><a href="uslugi/processualnye-dokumenty.html">Процессуальные документы</a></li>
+                <li><a href="uslugi/marketplace.html">Для селлеров маркетплейсов</a></li>
+            </ul>
+        </div>
+        
+        <!-- Навигация -->
+        <div class="footer-col">
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="#about">О практике</a></li>
+                <li><a href="#cases">Опыт и кейсы</a></li>
+                <li><a href="price.html">Прайс-лист</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="faq.html">Частые вопросы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </div>
+        
+        
+    </div>
+    
+    <!-- Legal Info -->
+    <div class="footer-legal">
+        <p>&copy; 2026 UTCO.ru. Все права защищены.</p>
+        <p style="margin-top: 0.5rem;">
+            Плательщик НПД Ямаев Артём Дмитриевич | ИНН 123456789012
+        </p>
+        <p style="margin-top: 0.5rem;">
+            Москва, Россия | Работаем по всей России онлайн
+        </p>
+    </div>
+</footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileToggle?.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Dropdown toggle for mobile
+        const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const parent = this.parentElement;
+                    parent.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle?.classList.remove('active');
+                navLinks?.classList.remove('active');
+                document.querySelectorAll('.nav-dropdown').forEach(dd => {
+                    dd.classList.remove('active');
+                });
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Phone mask
+        const phoneInput = document.getElementById('phone');
+        phoneInput?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.startsWith('7') || value.startsWith('8')) value = value.slice(1);
+            let formatted = '+7';
+            if (value.length > 0) formatted += ' (' + value.slice(0, 3);
+            if (value.length >= 3) formatted += ') ' + value.slice(3, 6);
+            if (value.length >= 6) formatted += '-' + value.slice(6, 8);
+            if (value.length >= 8) formatted += '-' + value.slice(8, 10);
+            e.target.value = formatted.slice(0, 18);
+        });
+
+        // Form submission
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formMessage = document.getElementById('formMessage');
+
+        form?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+            formMessage.style.display = 'none';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('send.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    formMessage.textContent = '✓ Заявка отправлена. Я свяжусь с вами в течение 2 часов.';
+                    formMessage.style.color = '#10b981';
+                    formMessage.style.display = 'block';
+                    form.reset();
+                } else {
+                    throw new Error(result.error || 'Ошибка отправки');
+                }
+            } catch (error) {
+                formMessage.textContent = '⚠ Ошибка: ' + error.message + '. Попробуйте написать напрямую: lawyer@utco.ru';
+                formMessage.style.color = '#f87171';
+                formMessage.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить заявку';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#' && !targetId.includes('javascript')) {
+                    e.preventDefault();
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

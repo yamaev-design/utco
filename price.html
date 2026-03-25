@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO -->
+    <title>Прайс-лист | Юридические услуги для бизнеса | UTCO.ru</title>
+    <meta name="description" content="Прозрачное ценообразование на юридические услуги. Фиксированная стоимость в договоре. Без скрытых платежей. Консультации, договоры, арбитраж.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Прайс-лист | UTCO.ru">
+    <meta property="og:description" content="Прозрачное ценообразование на юридические услуги. Фиксированная стоимость. Без скрытых платежей.">
+    <meta property="og:image" content="https://utco.ru/og-image.jpg">
+    <meta property="og:url" content="https://utco.ru/price.html">
+    <meta property="og:type" content="website">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://utco.ru/price.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='40' fill='%23c9a961' font-family='serif'>U</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Дополнительные стили для страницы прайс-листа */
+        .page-hero {
+            padding: 10rem 0 6rem;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a1a 100%);
+            color: var(--text-on-dark);
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            color: var(--text-on-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.25rem;
+            color: #d1d1d1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .pricing-section {
+            margin-bottom: 4rem;
+        }
+        
+        .pricing-section h2 {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.25s ease;
+        }
+        
+        .pricing-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            color: var(--bg-dark);
+        }
+        
+        .pricing-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .pricing-card .price {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .comparison-table {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .comparison-table th {
+            background: var(--bg-light);
+            font-weight: 600;
+            color: var(--bg-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .comparison-table td {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--bg-light);
+        }
+        
+        .comparison-table .highlight {
+            background: var(--accent-light);
+            font-weight: 600;
+            color: var(--bg-dark);
+        }
+        
+        .cta-box {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a1a 100%);
+            color: var(--text-on-dark);
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .cta-box h2 {
+            color: var(--text-on-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .cta-box p {
+            color: #d1d1d1;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                overflow-x: auto;
+            }
+            
+            .comparison-table table {
+                min-width: 600px;
+            }
+            
+            .cta-box {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-accent">UTCO</span>
+                <span class="logo-sub">.ru</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="dropdown-toggle">
+                        Услуги
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-grid">
+                            <div class="dropdown-column">
+                                <h4>Основные услуги</h4>
+                                <ul>
+                                    <li><a href="uslugi/dogovory.html">📄 Договоры под ключ</a></li>
+                                    <li><a href="uslugi/konsultaciya.html">💬 Консультации</a></li>
+                                    <li><a href="uslugi/registratsiya.html">🏢 Регистрация бизнеса</a></li>
+                                    <li><a href="uslugi/pretenzii.html">⚖️ Претензионная работа</a></li>
+                                    <li><a href="uslugi/abonement.html">📱 Абонентское обслуживание</a></li>
+                                    <li><a href="uslugi/audit.html">🔍 Аудит документов</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <h4>Специализированные услуги</h4>
+                                <ul>
+                                    <li><a href="uslugi/arbitrazh.html">🏛️ Арбитраж и суды</a></li>
+                                    <li><a href="uslugi/korporativnye-spori.html">🤝 Корпоративные споры</a></li>
+                                    <li><a href="uslugi/processualnye-dokumenty.html">📝 Процессуальные документы</a></li>
+                                    <li><a href="uslugi/marketplace.html">🛒 Для селлеров маркетплейсов</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="dropdown-cta">
+                            <p>Нужна помощь с выбором услуги?</p>
+                            <a href="contact.html" class="btn btn-small">Бесплатная консультация</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="price.html" class="active">Цены</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+                <li><a href="contact.html" class="btn btn-outline nav-cta">Консультация</a></li>
+            </ul>
+            
+            <div class="mobile-toggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Прайс-лист на юридические услуги</h1>
+            <p>Прозрачное ценообразование. Фиксированная стоимость в договоре. Без скрытых платежей.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Content -->
+    <section class="section">
+        <div class="container">
+
+            <!-- Консультации -->
+            <div class="pricing-section">
+                <h2>Консультации</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Экспресс-консультация</h3>
+                        <p>До 30 минут, устный разбор ситуации</p>
+                        <div class="price">3 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Полная консультация</h3>
+                        <p>До 60 минут + письменное резюме</p>
+                        <div class="price">5 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Консультация + заключение</h3>
+                        <p>Письменное юридическое заключение</p>
+                        <div class="price">от 10 000 ₽</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Договоры -->
+            <div class="pricing-section">
+                <h2>Договоры</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Проверка договора</h3>
+                        <p>Анализ до 10 страниц, выявление рисков</p>
+                        <div class="price">5 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Составление договора</h3>
+                        <p>Разработка до 15 страниц, 2 раунда правок</p>
+                        <div class="price">от 8 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Протокол разногласий</h3>
+                        <p>Согласование условий с контрагентом</p>
+                        <div class="price">от 5 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Комплексное сопровождение сделки</h3>
+                        <p>Все документы + переговоры</p>
+                        <div class="price">от 20 000 ₽</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Регистрация бизнеса -->
+            <div class="pricing-section">
+                <h2>Регистрация бизнеса</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Регистрация ИП</h3>
+                        <p>Все документы + подача в ФНС</p>
+                        <div class="price">15 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Регистрация ООО</h3>
+                        <p>Устав + решение + подача в ФНС</p>
+                        <div class="price">25 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Холдинговая структура</h3>
+                        <p>Регистрация нескольких юрлиц</p>
+                        <div class="price">от 50 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Внесение изменений в ЕГРЮЛ</h3>
+                        <p>Смена директора, адреса, ОКВЭД</p>
+                        <div class="price">от 10 000 ₽</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Претензионная работа -->
+            <div class="pricing-section">
+                <h2>Претензионная работа</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Составление претензии</h3>
+                        <p>Анализ документов + мотивированная претензия</p>
+                        <div class="price">5 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Претензия + сопровождение</h3>
+                        <p>Отправка + контроль + переговоры</p>
+                        <div class="price">15 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Взыскание под ключ</h3>
+                        <p>Претензия + иск + исполнение</p>
+                        <div class="price">от 25 000 ₽ + 10%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Арбитраж и суды -->
+            <div class="pricing-section">
+                <h2>Арбитраж и суды</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Подготовка иска</h3>
+                        <p>Анализ + иск + ходатайства</p>
+                        <div class="price">от 25 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Суд под ключ (1 инстанция)</h3>
+                        <p>Все документы + представительство</p>
+                        <div class="price">от 50 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Взыскание под ключ</h3>
+                        <p>Суд + исполнительное производство</p>
+                        <div class="price">от 70 000 ₽ + 10%</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Апелляция / Кассация</h3>
+                        <p>Обжалование решения</p>
+                        <div class="price">от 30 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Корпоративный спор</h3>
+                        <p>Исключение участника, оспаривание решений</p>
+                        <div class="price">от 50 000 ₽</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Абонентское обслуживание -->
+            <div class="pricing-section">
+                <h2>Абонентское обслуживание</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Тариф «Старт»</h3>
+                        <p>До 3 консультаций + 1 договор</p>
+                        <div class="price">10 000 ₽/мес</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Тариф «Бизнес»</h3>
+                        <p>До 5 консультаций + 3 документа</p>
+                        <div class="price">20 000 ₽/мес</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Тариф «Премиум»</h3>
+                        <p>Безлимитные консультации + 5 документов</p>
+                        <div class="price">35 000 ₽/мес</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дополнительные услуги -->
+            <div class="pricing-section">
+                <h2>Дополнительные услуги</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Проверка контрагента</h3>
+                        <p>Анализ по открытым источникам</p>
+                        <div class="price">3 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Регистрация товарного знака</h3>
+                        <p>Подача заявки в Роспатент</p>
+                        <div class="price">от 30 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Юридический аудит компании</h3>
+                        <p>Полная проверка документов и процессов</p>
+                        <div class="price">от 40 000 ₽</div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Срочная подготовка (24 часа)</h3>
+                        <p>Доплата за срочность</p>
+                        <div class="price">+50%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сравнение -->
+            <div class="comparison-section">
+                <h2 style="margin-bottom: 2rem;">Абонентское обслуживание vs Штатный юрист</h2>
+                <p style="margin-bottom: 2rem; color: var(--text-secondary);">Почему аутсорс выгоднее для малого и среднего бизнеса</p>
+                
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Критерий</th>
+                                <th>Штатный юрист</th>
+                                <th>UTCO (аутсорс)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Стоимость в месяц</strong></td>
+                                <td>80 000 — 150 000 ₽</td>
+                                <td class="highlight">10 000 — 35 000 ₽</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Налоги и взносы (30%)</strong></td>
+                                <td>+24 000 — 45 000 ₽</td>
+                                <td class="highlight">Не нужно</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Рабочее место</strong></td>
+                                <td>Нужно</td>
+                                <td class="highlight">Не нужно</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Экономия в год</strong></td>
+                                <td>—</td>
+                                <td class="highlight">600 000 — 1 500 000 ₽</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-box">
+                <h2>Нужна индивидуальная смета?</h2>
+                <p>
+                    Оставьте заявку — я рассчитаю точную стоимость под ваши задачи 
+                    и покажу, как сэкономить до 70% по сравнению со штатным юристом.
+                </p>
+                <div class="cta-buttons">
+                    <a href="index.html#consultation" class="btn btn-large">Оставить заявку</a>
+                    <a href="https://t.me/Civis_Nulla" target="_blank" class="btn btn-large btn-outline" style="border-color: rgba(255,255,255,0.3); color: white;">
+                        <svg style="width:18px;height:18px;margin-right:0.5rem;vertical-align:middle" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 17.97L4.58 13.62 19.54 3l-5.32 15.03-.276-.06zm4.905-13.414l-1.338 7.942-4.542-2.27 1.447-1.32 3.266 2.413.167-.167 5.09-4.598z"/></svg>
+                        Написать в Telegram
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+            <div class="logo">
+                <span class="logo-accent">UTCO</span>
+                <span class="logo-sub">.ru</span>
+            </div>
+            <p>Universal Trust & Counsel Organization<br>Уверенность. Доверие. Экспертиза. Структура.<br>Сопровождаю сделки, разрешаю корпоративные конфликты, представляю интересы в арбитраже. Конфиденциально. С фокусом на результат.</p>
+            
+            <!-- Соцсети в футере - ИСПРАВЛЕННЫЕ ИКОНКИ -->
+<div class="footer-social">
+    <a href="https://t.me/Civis_Nulla" target="_blank" rel="noopener" title="Telegram" 
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+    </a>
+    <a href="https://wa.me/79999241060" target="_blank" rel="noopener" title="WhatsApp"
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+    </a>
+    <a href="mailto:lawyer@utco.ru" title="Email"
+       style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:#a3a3a3;text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             style="width:16px!important;height:16px!important;min-width:16px;min-height:16px;stroke:currentColor;fill:none;">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+        </svg>
+    </a>
+</div>
+        </div>      
+        <!-- Услуги -->
+        <div class="footer-col">
+            <h4>Услуги</h4>
+            <ul>
+                <li><a href="uslugi/dogovory.html">Договоры под ключ</a></li>
+                <li><a href="uslugi/konsultaciya.html">Консультации</a></li>
+                <li><a href="uslugi/registratsiya.html">Регистрация бизнеса</a></li>
+                <li><a href="uslugi/pretenzii.html">Претензионная работа</a></li>
+                <li><a href="uslugi/abonement.html">Абонентское обслуживание</a></li>
+                <li><a href="uslugi/audit.html">Аудит документов</a></li>
+                <li><a href="uslugi/arbitrazh.html">Арбитраж и суды</a></li>
+                <li><a href="uslugi/korporativnye-spori.html">Корпоративные споры</a></li>
+                <li><a href="uslugi/processualnye-dokumenty.html">Процессуальные документы</a></li>
+                <li><a href="uslugi/marketplace.html">Для селлеров маркетплейсов</a></li>
+            </ul>
+        </div>
+        
+        <!-- Навигация -->
+        <div class="footer-col">
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="#about">О практике</a></li>
+                <li><a href="#cases">Опыт и кейсы</a></li>
+                <li><a href="price.html">Прайс-лист</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="faq.html">Частые вопросы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </div>     
+        
+    </div>
+    
+    <!-- Legal Info -->
+    <div class="footer-legal">
+        <p>&copy; 2026 UTCO.ru. Все права защищены.</p>
+        <p style="margin-top: 0.5rem;">
+            Плательщик НПД Ямаев Артём Дмитриевич | ИНН 123456789012
+        </p>
+        <p style="margin-top: 0.5rem;">
+            Москва, Россия | Работаем по всей России онлайн
+        </p>
+    </div>
+</footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileToggle?.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Dropdown toggle for mobile
+        const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const parent = this.parentElement;
+                    parent.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle?.classList.remove('active');
+                navLinks?.classList.remove('active');
+                document.querySelectorAll('.nav-dropdown').forEach(dd => {
+                    dd.classList.remove('active');
+                });
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#' && !targetId.includes('javascript')) {
+                    e.preventDefault();
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+# ============================================
+# robots.txt для utco.ru
+# ============================================
+# Последнее обновление: 15 марта 2026
+# Версия: 2.0
+# ============================================
+
+# Разрешить всем поисковым роботам
+User-agent: *
+
+# ============================================
+# РАЗРЕШИТЬ ИНДЕКСАЦИЮ
+# ============================================
+
+# Главная страница
+Allow: /index.html
+Allow: /
+
+# Услуги - основные направления
+Allow: /uslugi/dogovory.html
+Allow: /uslugi/konsultaciya.html
+Allow: /uslugi/registratsiya.html
+Allow: /uslugi/pretenzii.html
+Allow: /uslugi/abonement.html
+Allow: /uslugi/audit.html
+
+# Услуги - специализированные
+Allow: /uslugi/arbitrazh.html
+Allow: /uslugi/korporativnye-spori.html
+Allow: /uslugi/processualnye-dokumenty.html
+Allow: /uslugi/marketplace.html
+
+# Прайс-лист
+Allow: /price.html
+
+# Ресурсы - Блог
+Allow: /blog.html
+Allow: /blog/
+
+# Ресурсы - Чек-листы (лид-магниты)
+Allow: /checklist/dogovor.html
+Allow: /checklist/marketplace.html
+
+# Ресурсы - FAQ
+Allow: /faq.html
+
+# Контакты
+Allow: /contact.html
+
+# Юридические страницы
+Allow: /privacy.html
+Allow: /consent.html
+Allow: /offer.html
+Allow: /cookie-policy.html
+
+# Технические страницы (разрешаем для корректной работы)
+Allow: /404.html
+Allow: /thank-you.html
+
+# Карта сайта
+Allow: /sitemap.xml
+
+# ============================================
+# ЗАПРЕТИТЬ ИНДЕКСАЦИЮ
+# ============================================
+
+# PHP-файлы (обработчики форм)
+Disallow: /send.php
+Disallow: /send-lead.php
+Disallow: /*.php$
+
+# Служебные папки
+Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /backup/
+Disallow: /tmp/
+
+# Файлы конфигурации
+Disallow: /.htaccess
+Disallow: /.htpasswd
+Disallow: /config.php
+Disallow: /wp-config.php
+
+# Временные файлы
+Disallow: /*.tmp$
+Disallow: /*.bak$
+Disallow: /*.log$
+
+# URL с параметрами (дубли контента)
+Disallow: /*?*
+Disallow: /*&*
+Disallow: /*utm_*
+Disallow: /*yclid=*
+Disallow: /*gclid=*
+Disallow: /*openstat=*
+
+# Поиск по сайту (внутренний)
+Disallow: /search.php
+Disallow: /search.html
+
+# Корзина и оформление (если будет интернет-магазин)
+Disallow: /cart/
+Disallow: /checkout/
+
+# Личный кабинет (если будет)
+Disallow: /account/
+Disallow: /profile/
+Disallow: /dashboard/
+
+# ============================================
+# ПАРАМЕТРЫ СКАНИРОВАНИЯ
+# ============================================
+
+# Задержка между запросами (секунды)
+# Рекомендуется для снижения нагрузки на сервер
+Crawl-delay: 1
+
+# Главный хост (для Яндекса)
+Host: https://utco.ru
+
+# ============================================
+# КАРТА САЙТА
+# ============================================
+Sitemap: https://utco.ru/sitemap.xml
+
+# ============================================
+# СПЕЦИАЛЬНЫЕ ПРАВИЛА ДЛЯ ПОИСКОВИКОВ
+# ============================================
+
+# Яндекс
+User-agent: Yandex
+Allow: /
+Disallow: /*.php$
+Disallow: /send.php
+Disallow: /send-lead.php
+Crawl-delay: 1
+
+# Яндекс.Картинки
+User-agent: YandexImages
+Allow: /images/
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.webp$
+Disallow: /*.php$
+
+# Google
+User-agent: Googlebot
+Allow: /
+Disallow: /*.php$
+Disallow: /send.php
+Disallow: /send-lead.php
+
+# Google Images
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.webp$
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Disallow: /*.php$
+
+# Mail.ru
+User-agent: Mail.RU_Bot
+Allow: /
+Disallow: /*.php$
+
+# ============================================
+# ДОПОЛНИТЕЛЬНЫЕ ЗАПРЕТЫ
+# ============================================
+
+# Запрет для всех агрессивных ботов
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+# Разрешить только главные страницы для агрегаторов
+User-agent: YandexDirect
+Allow: /index.html
+Allow: /uslugi/
+Allow: /contact.html
+Disallow: /
+
+# ============================================
+# ПРИМЕЧАНИЯ
+# ============================================
+# 
+# 1. Этот файл должен находиться в корне сайта:
+#    https://utco.ru/robots.txt
+#
+# 2. После изменений подождите 1-3 дня до обновления
+#    у поисковых систем
+#
+# 3. Проверяйте файл через:
+#    - Яндекс.Вебмастер: Инструменты → Анализ robots.txt
+#    - Google Search Console: Проверка robots.txt
+#
+# 4. Для тестирования используйте онлайн-инструменты:
+#    - https://www.robotstxt.org/robotstxt.html
+#    - https://technicalseo.com/tools/robots-txt/
+#
+# 5. Максимальный размер файла: 500 КБ
+#    Текущий размер: ~3 КБ ✅
+#
+# ============================================

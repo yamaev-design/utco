@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    
+    <!-- ======================================== -->
+    <!-- ГЛАВНАЯ СТРАНИЦА                         -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/index.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    
+    <!-- ======================================== -->
+    <!-- УСЛУГИ - ОСНОВНЫЕ НАПРАВЛЕНИЯ            -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/uslugi/dogovory.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/uslugi/konsultaciya.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/uslugi/registratsiya.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/uslugi/pretenzii.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/uslugi/abonement.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/uslugi/audit.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- ======================================== -->
+    <!-- УСЛУГИ - СПЕЦИАЛИЗИРОВАННЫЕ              -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/uslugi/arbitrazh.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/uslugi/korporativnye-spori.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/uslugi/processualnye-dokumenty.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/uslugi/marketplace.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- ======================================== -->
+    <!-- ПРАЙС-ЛИСТ                               -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/price.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- ======================================== -->
+    <!-- РЕСУРСЫ - БЛОГ                           -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/blog.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://utco.ru/news.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>    
+    <url>
+        <loc>https://utco.ru/blog/7-oshibok-v-dogovore-podryada.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+   
+    <url>
+        <loc>https://utco.ru/blog/kak-snyat-blokirovku-kartochki-wildberries.html</loc>
+        <lastmod>2026-03-10</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/blog/isklyuchenie-uchastnika-iz-ooo.html</loc>
+        <lastmod>2026-03-05</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/blog/ip-ili-ooo-chto-vybrat-v-2026.html</loc>
+        <lastmod>2026-02-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/blog/kak-vzyskat-dolg-s-kontragenta.html</loc>
+        <lastmod>2026-02-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+   
+    
+    <!-- ======================================== -->
+    <!-- РЕСУРСЫ - ЧЕК-ЛИСТЫ (ЛИД-МАГНИТЫ)        -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/checklist/dogovor.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/checklist/marketplace.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- ======================================== -->
+    <!-- РЕСУРСЫ - FAQ                            -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/faq.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- ======================================== -->
+    <!-- КОНТАКТЫ                                 -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/contact.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- ======================================== -->
+    <!-- ЮРИДИЧЕСКИЕ СТРАНИЦЫ                     -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/privacy.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/consent.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/offer.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/cookie-policy.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- ======================================== -->
+    <!-- ТЕХНИЧЕСКИЕ СТРАНИЦЫ                     -->
+    <!-- ======================================== -->
+    <url>
+        <loc>https://utco.ru/404.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.1</priority>
+    </url>
+    
+    <url>
+        <loc>https://utco.ru/thank-you.html</loc>
+        <lastmod>2026-03-15</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.1</priority>
+    </url>
+    
+</urlset>

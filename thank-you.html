@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO -->
+    <title>Спасибо за заявку | UTCO.ru</title>
+    <meta name="description" content="Ваша заявка успешно отправлена. Мы свяжемся с вами в течение 2 часов.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Спасибо за заявку | UTCO.ru">
+    <meta property="og:description" content="Ваша заявка успешно отправлена. Мы свяжемся с вами в течение 2 часов.">
+    <meta property="og:image" content="https://utco.ru/og-image.jpg">
+    <meta property="og:url" content="https://utco.ru/thank-you.html">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='40' fill='%23c9a961' font-family='serif'>U</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --bg-card: #ffffff;
+            --bg-light: #fafafa;
+            --text-primary: #0a0a0a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #888888;
+            --text-on-dark: #f5f5f5;
+            --accent: #c9a961;
+            --accent-hover: #b8964a;
+            --accent-light: rgba(201, 169, 97, 0.12);
+            --border: #e8e8e8;
+            --border-dark: #2a2a2a;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.18);
+            
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --container: 1280px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 16px; }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            line-height: 1.75;
+            background: var(--bg-light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--bg-dark);
+        }
+        
+        h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1rem; }
+        h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; }
+        h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+        
+        p { margin-bottom: 1.25rem; color: var(--text-secondary); }
+        a { text-decoration: none; color: inherit; transition: color 0.2s ease; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--bg-dark);
+            font-weight: 500;
+            font-size: 0.875rem;
+            border-radius: 2px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+        
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+        
+        .btn-telegram {
+            background: #0088cc;
+            color: white;
+        }
+        .btn-telegram:hover {
+            background: #0077b5;
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+            max-width: var(--container);
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-accent { color: var(--accent); }
+        .logo-sub { 
+            font-family: var(--font-sans); 
+            font-size: 0.75rem; 
+            color: var(--text-muted); 
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-left: 0.25rem;
+        }
+
+        /* Thank You Content */
+        .thank-you-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a1a 100%);
+            color: var(--text-on-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .thank-you-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(201, 169, 97, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .thank-you-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 700px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-lg);
+            color: var(--text-primary);
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: successPop 0.6s ease-out;
+        }
+        
+        @keyframes successPop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: white;
+            stroke-width: 3;
+        }
+        
+        .thank-you-title {
+            font-size: 2rem;
+            color: var(--bg-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .thank-you-message {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .next-steps {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .next-steps h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .next-steps h3 svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
+        }
+        
+        .steps-list {
+            list-style: none;
+        }
+        
+        .steps-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .steps-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .steps-list li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .contact-info {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-info p {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-methods {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .quick-link {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            text-align: left;
+            transition: all 0.25s ease;
+        }
+        
+        .quick-link:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+        
+        .quick-link h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+        }
+        
+        .quick-link p {
+            font-size: 0.85rem;
+            margin: 0;
+            color: var(--text-muted);
+        }
+        
+        .timer-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-darker);
+            color: #a3a3a3;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .footer-legal {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 768px) {
+            .thank-you-content {
+                padding: 2rem 1.5rem;
+            }
+            .contact-methods {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-accent">UTCO</span>
+                <span class="logo-sub">.ru</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Thank You Content -->
+    <section class="thank-you-section">
+        <div class="container">
+            <div class="thank-you-content">
+                
+                <!-- Success Icon -->
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                
+                <!-- Title -->
+                <h1 class="thank-you-title">Спасибо за заявку!</h1>
+                
+                <!-- Message -->
+                <p class="thank-you-message">
+                    Ваша заявка успешно отправлена. Я получил вашу информацию и свяжусь с вами в ближайшее время.
+                </p>
+                
+                <!-- Next Steps -->
+                <div class="next-steps">
+                    <h3>
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Что будет дальше:
+                    </h3>
+                    <ul class="steps-list">
+                        <li>Я проверю вашу заявку в течение 30 минут</li>
+                        <li>Свяжусь с вами в течение 2 рабочих часов (Пн-Пт, 9:00-19:00 МСК)</li>
+                        <li>Обсудим вашу ситуацию и подберём оптимальное решение</li>
+                        <li>Если заявка в выходные — отвечу в понедельник утром</li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <p><strong>Хотите ускорить связь?</strong> Напишите мне напрямую:</p>
+                    <div class="contact-methods">
+                        <a href="https://t.me/Civis_Nulla" target="_blank" class="btn btn-telegram">
+                            <svg style="width:18px;height:18px;margin-right:0.5rem;vertical-align:middle" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 17.97L4.58 13.62 19.54 3l-5.32 15.03-.276-.06zm4.905-13.414l-1.338 7.942-4.542-2.27 1.447-1.32 3.266 2.413.167-.167 5.09-4.598z"/></svg>
+                            Telegram
+                        </a>
+                        <a href="https://wa.me/79999241060" target="_blank" class="btn btn-whatsapp">
+                            <svg style="width:18px;height:18px;margin-right:0.5rem;vertical-align:middle" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            WhatsApp
+                        </a>
+                        <a href="tel:+79999241060" class="btn btn-outline">
+                            <svg style="width:18px;height:18px;margin-right:0.5rem;vertical-align:middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            Позвонить
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="quick-links">
+                    <a href="index.html" class="quick-link">
+                        <h4>🏠 Главная страница</h4>
+                        <p>Вернуться на главную</p>
+                    </a>
+                    
+                    <a href="uslugi.html" class="quick-link">
+                        <h4>📦 Все услуги</h4>
+                        <p>Посмотреть все услуги</p>
+                    </a>
+                    
+                    <a href="faq.html" class="quick-link">
+                        <h4>❓ Частые вопросы</h4>
+                        <p>Найти ответы на вопросы</p>
+                    </a>
+                    
+                    <a href="blog.html" class="quick-link">
+                        <h4>📚 Блог</h4>
+                        <p>Полезные статьи</p>
+                    </a>
+                </div>
+                
+                <!-- Timer Note -->
+                <p class="timer-note">
+                    💡 Пока ждёте ответа, можете изучить полезные материалы в блоге или прочитать ответы на частые вопросы.
+                </p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-legal">
+                <p>&copy; 2026 UTCO.ru. Все права защищены.</p>
+                <p style="margin-top:0.5rem">Плательщик НПД Ямаев Артём Дмитриевич | ИНН 123456789012</p>
+                <p style="margin-top:0.5rem">
+                    <a href="privacy.html">Политика конфиденциальности</a> • 
+                    <a href="offer.html">Публичная оферта</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Optional: Redirect to homepage after 60 seconds
+        // Uncomment if you want auto-redirect
+        /*
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 60000);
+        */
+
+        // Track thank you page view (for analytics)
+        // Uncomment if you use analytics
+        /*
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'form_submission', {
+                'event_category': 'Conversion',
+                'event_label': 'Thank You Page View'
+            });
+        }
+        
+        if (typeof ym !== 'undefined') {
+            ym(XXXXXX, 'reachGoal', 'form_submission');
+        }
+        */
+
+        // Get URL parameters (for tracking which form was submitted)
+        const urlParams = new URLSearchParams(window.location.search);
+        const formType = urlParams.get('form');
+        const service = urlParams.get('service');
+        
+        if (formType || service) {
+            console.log('Form type:', formType);
+            console.log('Service:', service);
+            
+            // You can customize the message based on the form type
+            if (formType === 'consultation') {
+                document.querySelector('.thank-you-message').textContent = 
+                    'Ваша заявка на консультацию успешно отправлена. Я свяжусь с вами в течение 2 часов для согласования времени.';
+            } else if (formType === 'contact') {
+                document.querySelector('.thank-you-message').textContent = 
+                    'Ваше сообщение успешно отправлено. Я отвечу вам в течение 2 рабочих часов.';
+            } else if (formType === 'audit') {
+                document.querySelector('.thank-you-message').textContent = 
+                    'Ваша заявка на аудит документов успешно отправлена. Я свяжусь с вами для обсуждения деталей.';
+            }
+        }
+
+        // Animate elements on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const content = document.querySelector('.thank-you-content');
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                content.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
